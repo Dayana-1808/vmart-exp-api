@@ -139,7 +139,21 @@ payload.attributes.fileName]]></ee:set-payload>
 		</ee:transform>
 		<foreach doc:name="For Each" doc:id="31a2306d-2395-43cf-b223-8e984dc97159" >
 			<file:read doc:name="Read" doc:id="5b25274f-45b5-43ab-b7d8-351fa33b7614" path='#["C:\Users\Dayana Bindu\OneDrive\Desktop\Mule Connectors\Input\\" ++ payload]'/>
-			<logger level="INFO" doc:name="Logger" doc:id="871e74cb-bac6-4ee4-a884-eb88e40d1a2f" message="#[payload]"/>
+			<logger level="INFO" doc:name="Logger" doc:id="1453b32b-145b-4ab5-ad2f-f087d0697c7d" message="#[payload]"/>
 		</foreach>
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="fc86e28e-a197-4eee-bbb8-63a2f01975a0" type="ANY">
+				<ee:transform doc:name="Transform Message" doc:id="93d6eb9a-247a-4cdf-9da6-3627bd61ec69" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"errormsg":error.description
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</on-error-propagate>
+		</error-handler>
     </flow>
 </mule>
